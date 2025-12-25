@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCM | Master Programming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        .gradient-header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .college-header {
+            text-align: center;
+            padding: 1.5rem 1rem;
+        }
+
+        .college-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 0.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        .college-status {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .college-affiliation {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 0.25rem;
+        }
+
+        .college-accreditation {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            line-height: 1.4;
+            margin-bottom: 0.25rem;
+        }
+
+        .college-certification {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            line-height: 1.4;
+            margin-bottom: 0.25rem;
+        }
+
+        .college-address {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .college-name {
+                font-size: 1.25rem;
+            }
+            .college-status {
+                font-size: 0.8rem;
+            }
+            .college-affiliation {
+                font-size: 0.7rem;
+            }
+            .college-accreditation {
+                font-size: 0.65rem;
+            }
+            .college-certification {
+                font-size: 0.65rem;
+            }
+            .college-address {
+                font-size: 0.65rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .college-header {
+                padding: 1rem 0.75rem;
+            }
+            .college-name {
+                font-size: 1.1rem;
+            }
+            .college-status {
+                font-size: 0.7rem;
+            }
+            .college-affiliation {
+                font-size: 0.65rem;
+            }
+            .college-accreditation {
+                font-size: 0.6rem;
+            }
+            .college-certification {
+                font-size: 0.6rem;
+            }
+            .college-address {
+                font-size: 0.6rem;
+            }
+        }
+
+        .course-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        .course-card:hover {
+            transform: translateX(10px);
+            background: rgba(51, 65, 85, 0.8);
+            border-color: #38bdf8;
+            box-shadow: 0 4px 20px -5px rgba(56, 189, 248, 0.2);
+        }
+
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            min-width: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.5);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 480px) {
+            .icon-container {
+                width: 64px;
+                height: 64px;
+                min-width: 64px;
+            }
+            .icon-container svg, .icon-container span {
+                transform: scale(0.8);
+            }
+        }
+
+        .logout-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #e11d48;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: 600;
+            z-index: 1000;
+            display: none;
+        }
+
+        .pulse-ring {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Inactivity Banner -->
+    <div id="logout-banner" class="logout-banner">
+        ⚠️ Activity Timeout: Logging out in <span id="countdown">60</span>s. Move to cancel.
+    </div>
+
+    <!-- Header -->
+    <header class="gradient-header sticky top-0 z-50">
+        <div class="college-header">
+            <h1 class="college-name">Nehru College of Management</h1>
+            <p class="college-status">(AUTONOMOUS)</p>
+            <p class="college-affiliation">Affiliated to Bharathiar University & Approved by AICTE, New Delhi</p>
+            <p class="college-accreditation">Accredited by NAAC | Recognized by UGC with 2(f) 12(B)</p>
+            <p class="college-certification">An ISO 9001:2015 Certified Institution</p>
+            <p class="college-address">Thirumalayampalayam, Coimbatore - 641 105</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 mt-10">
+        <h2 class="text-xl font-semibold mb-8 border-l-4 border-sky-500 pl-4">Curriculum Modules</h2>
+        
+        <div class="flex flex-col gap-5">
+            
+            <!-- C Language -->
+            <div onclick="window.location.href='https://sites.google.com/nehrucolleges.com/ncm/login'" class="course-card p-4 md:p-6 rounded-3xl gap-4 md:gap-6 cursor-pointer">
+                <div class="icon-container text-blue-400">
+                    <svg viewBox="0 0 128 128" width="48" height="48"><path fill="#00599C" d="M115.5 12.3c-1.3-3.6-4.7-6-8.5-6H21.1c-3.8 0-7.2 2.4-8.5 6L1.1 43.8c-1.3 3.6-.1 7.6 2.9 9.9l56 42.4c2.3 1.8 5.6 1.8 7.9 0l56-42.4c3-2.3 4.2-6.3 2.9-9.9l-11.3-31.5z"/><path fill="#FFF" d="M64 26.1c-15.6 0-28.3 12.7-28.3 28.3s12.7 28.3 28.3 28.3c7.5 0 14.3-2.9 19.3-7.7l-7.7-7.7c-3.1 3-7.2 4.8-11.6 4.8-9.3 0-16.8-7.5-16.8-16.8s7.5-16.8 16.8-16.8c4.4 0 8.5 1.8 11.6 4.8l7.7-7.7c-5-4.8-11.8-7.7-19.3-7.7z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold text-white truncate">C Programming</h3>
+                    <p class="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">Fundamental systems programming, memory management, and high-speed execution logic.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button onclick="event.stopPropagation(); window.location.href='https://sites.google.com/nehrucolleges.com/ncm/login'" class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">ACCESS</button>
+                </div>
+            </div>
+
+            <!-- C++ Language -->
+            <div class="course-card p-4 md:p-6 rounded-3xl gap-4 md:gap-6 cursor-pointer">
+                <div class="icon-container text-indigo-400">
+                    <svg viewBox="0 0 128 128" width="48" height="48"><path fill="#00599C" d="M115.5 12.3c-1.3-3.6-4.7-6-8.5-6H21.1c-3.8 0-7.2 2.4-8.5 6L1.1 43.8c-1.3 3.6-.1 7.6 2.9 9.9l56 42.4c2.3 1.8 5.6 1.8 7.9 0l56-42.4c3-2.3 4.2-6.3 2.9-9.9l-11.3-31.5z"/><path fill="#FFF" d="M57.9 26.1c-15.6 0-28.3 12.7-28.3 28.3s12.7 28.3 28.3 28.3c7.5 0 14.3-2.9 19.3-7.7l-7.7-7.7c-3.1 3-7.2 4.8-11.6 4.8-9.3 0-16.8-7.5-16.8-16.8s7.5-16.8 16.8-16.8c4.4 0 8.5 1.8 11.6 4.8l7.7-7.7c-5-4.8-11.8-7.7-19.3-7.7zm25.1 22.4v3.7h-3.7v3.7h3.7v3.7h3.7v-3.7h3.7v-3.7h-3.7v-3.7h-3.7zm14.9 0v3.7h-3.7v3.7h3.7v3.7h3.7v-3.7h3.7v-3.7h-3.7v-3.7h-3.7z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold text-white truncate">C++ Object Oriented</h3>
+                    <p class="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">Object-oriented paradigms, generic programming, and standardized template libraries.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">ACCESS</button>
+                </div>
+            </div>
+
+            <!-- Java -->
+            <div class="course-card p-4 md:p-6 rounded-3xl gap-4 md:gap-6 cursor-pointer">
+                <div class="icon-container">
+                    <svg viewBox="0 0 128 128" width="48" height="48"><path fill="#E76F00" d="M86.5 106.1c-15.5 5.5-39.7 5.5-54.8 0-4.1-1.5-6.1-3.2-6.1-5.1 0-3.9 8.2-6.5 21-7.7 2.1-.2 4.3-.3 6.5-.4-2.1-.9-4.1-2-5.9-3.2-10.4-7.1-11.9-15.1-4.1-23 2.1-2.1 4.7-3.9 7.7-5.4-2.1-.5-4.2-1.3-6.2-2.3-10.1-5.3-10.8-13.6-1.8-19.8 1.4-1 2.9-1.8 4.6-2.6-1.5-3.3-2.1-7.1-1.7-11.1 1.1-11.1 11-17.6 22.1-14.4 7.6 2.2 12.3 7.8 13 15.5.3 3.5-.1 6.8-1.2 9.8 8.1.3 15.3 2.5 19.3 5.9 5.4 4.5 5.1 10.7-.9 15.3-4.2 3.3-10.5 5.2-17.7 5.8 4.7 2.6 7.4 5.9 7.8 9.7.7 6.4-5.3 12.6-15.8 17 9.8 1.2 19 3.6 25.1 6.9 7.4 3.9 7.4 8.1-.3 10.4z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold text-white truncate">Java Development</h3>
+                    <p class="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">Enterprise software architecture using the Java Virtual Machine and cross-platform libraries.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">ACCESS</button>
+                </div>
+            </div>
+
+            <!-- Python -->
+            <div class="course-card p-4 md:p-6 rounded-3xl gap-4 md:gap-6 cursor-pointer">
+                <div class="icon-container">
+                    <svg viewBox="0 0 128 128" width="48" height="48"><path fill="#3776AB" d="M64.2 6.7c-32.1 0-30.1 13.9-30.1 13.9l.1 14.4h30.6v4.3H21.2s-14.4-1.6-14.4 30.1c0 31.7 12.7 30.7 12.7 30.7h7.6v-10.7c0-12.7 10.3-24.1 23-24.1h30.6s12.5.2 12.5-12.5V20.6S96.3 6.7 64.2 6.7zM46.4 16.4c2.8 0 5.1 2.3 5.1 5.1s-2.3 5.1-5.1 5.1-5.1-2.3-5.1-5.1 2.3-5.1 5.1-5.1z"/><path fill="#FFD43B" d="M63.8 121.3c32.1 0 30.1-13.9 30.1-13.9l-.1-14.4H63.2v-4.3h43.6s14.4 1.6 14.4-30.1c0-31.7-12.7-30.7-12.7-30.7h-7.6v10.7c0 12.7-10.3 24.1-23 24.1H57.3s-12.5-.2-12.5 12.5v32.2s-2.1 13.9 30 13.9h-1zM81.6 111.6c-2.8 0-5.1-2.3-5.1-5.1s2.3-5.1 5.1-5.1 5.1 2.3 5.1 5.1-2.3 5.1-5.1 5.1z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold text-white truncate">Python Scripting</h3>
+                    <p class="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">Versatile development for Data Science, Automation, and Artificial Intelligence workloads.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">ACCESS</button>
+                </div>
+            </div>
+
+            <!-- .NET Framework -->
+            <div class="course-card p-4 md:p-6 rounded-3xl gap-4 md:gap-6 cursor-pointer">
+                <div class="icon-container">
+                    <svg viewBox="0 0 128 128" width="48" height="48"><path fill="#512BD4" d="M64 6.4L14 31.4v65.2l50 25 50-25V31.4L64 6.4z"/><path fill="#FFF" d="M41.8 45.4v37.2h6.9v-30h18.1v30h6.9v-37.2H41.8zm39.1 0v37.2h18.3v-6.5h-11.4v-9.1h10.2v-6.4h-10.2v-8.7h11.4v-6.5H80.9z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold text-white truncate">.NET Core Framework</h3>
+                    <p class="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">High-performance backend services and full-stack web applications using C# and Microsoft ecosystem.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">ACCESS</button>
+                </div>
+            </div>
+
+            <!-- JavaScript -->
+            <div class="course-card p-4 md:p-6 rounded-3xl gap-4 md:gap-6 cursor-pointer">
+                <div class="icon-container">
+                    <svg viewBox="0 0 128 128" width="48" height="48"><path fill="#F7DF1E" d="M1.4 1.4h125.2v125.2H1.4z"/><path d="M67.8 108.2c2.3 4 5.2 7.3 10 7.3 4.5 0 7.4-2.3 7.4-10.8V60h11v47.2c0 14.8-8.8 20.8-18.4 20.8-11 0-17.3-6.4-21-13.4l11-6.4zm34.2-11.2c2 3.5 6 6.5 11 6.5 5 0 8.4-2.4 8.4-5.8 0-4-3.4-5.4-9.2-8-8.6-3.8-20.2-7-20.2-20.4 0-11.8 9.4-20 20.2-20 8.5 0 15 3.3 19 10.6l-10 6c-2.4-4.5-5.3-6.4-9-6.4-4 0-6.8 2.5-6.8 5.4 0 3.7 3 5 10.3 8.3 10.7 4.7 19 9.5 19 21.2 0 13.5-10.4 21-22 21-12.8 0-19.8-6.4-23.7-14.4l13-8z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold text-white truncate">JavaScript</h3>
+                    <p class="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">Asynchronous web interactions, frontend frameworks, and Node.js server environments.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">ACCESS</button>
+                </div>
+            </div>
+
+            <!-- SQL -->
+            <div class="course-card p-4 md:p-6 rounded-3xl gap-4 md:gap-6 cursor-pointer">
+                <div class="icon-container text-sky-400">
+                    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold text-white truncate">SQL Databases</h3>
+                    <p class="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">Relational data modeling, ACID compliance, and advanced query optimization.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">ACCESS</button>
+                </div>
+            </div>
+
+            <!-- HTML -->
+            <div class="course-card p-4 md:p-6 rounded-3xl gap-4 md:gap-6 cursor-pointer">
+                <div class="icon-container text-orange-500">
+                    <svg viewBox="0 0 128 128" width="48" height="48"><path fill="#E34F26" d="M12.6 12.2l10.4 103.7 41 11.4 41-11.4 10.4-103.7H12.6z"/><path fill="#F06529" d="M64 116.7l32.7-9.1 8.5-84.9H64v94z"/><path fill="#EBEBEB" d="M64 48.2h-18l-1.3-14.1h19.3V23.5H33.2l3.8 42.4H64V48.2zm0 43.1l-.1.1-15.3-4.1-1-11.1H36.4l1.9 21.6 25.6 7.1.1-.1v-13.6z"/><path fill="#FFF" d="M64 48.2V65.9h17.6l-1.7 18.6-15.9 4.3v13.6l25.6-7.1 2.6-29.4h.3l.3-4.1H64v-13.6zm0-24.7v10.6h31l.4-4.2.6-6.4H64z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold text-white truncate">HTML5 Layouts</h3>
+                    <p class="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">Semantic document structures, SEO accessibility, and modern web standards.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">ACCESS</button>
+                </div>
+            </div>
+
+            <!-- CSS -->
+            <div class="course-card p-4 md:p-6 rounded-3xl gap-4 md:gap-6 cursor-pointer">
+                <div class="icon-container text-blue-500">
+                    <svg viewBox="0 0 128 128" width="48" height="48"><path fill="#1572B6" d="M12.6 12.2l10.4 103.7 41 11.4 41-11.4 10.4-103.7H12.6z"/><path fill="#33A9DC" d="M64 116.7l32.7-9.1 8.5-84.9H64v94z"/><path fill="#EBEBEB" d="M64 48.2H46.1l-1.3-14.1h19.2V23.5H33.2l3.8 42.4h27V48.2zm0 28.5l-15.4-4.1-1-11.1H36.4l1.9 21.6 25.6 7.1.1-.1v-13.4z"/><path fill="#FFF" d="M64 48.2V65.9h17.6l-1.7 18.6-15.9 4.3v13.6l25.6-7.1 2.6-29.4h.3l.3-4.1H64v-13.6zm0-24.7v10.6h31l.4-4.2.6-6.4H64z"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-base md:text-lg font-bold text-white truncate">CSS Styling</h3>
+                    <p class="text-slate-400 text-xs md:text-sm leading-relaxed line-clamp-2">Responsive grids, flexbox layouts, keyframe animations, and design tokens.</p>
+                </div>
+                <div class="hidden md:block">
+                    <button class="bg-slate-800 hover:bg-slate-700 px-4 py-2 rounded-xl text-xs font-bold transition">ACCESS</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- AI Tutor Widget -->
+    <div id="ai-chat-container" class="fixed bottom-6 right-6 z-[100]">
+        <div id="ai-window" class="hidden w-80 sm:w-96 bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl mb-4">
+            <div class="bg-slate-800 p-4 border-b border-slate-700 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 bg-sky-400 rounded-full pulse-ring"></div>
+                    <span class="font-bold text-sm tracking-wide">NCM AI Assistant</span>
+                </div>
+                <button onclick="toggleAI()" class="text-slate-400 hover:text-white">&times;</button>
+            </div>
+            <div id="chat-stream" class="h-64 p-4 overflow-y-auto space-y-4 text-sm bg-[#0a0f1d]">
+                <div class="bg-slate-800/50 p-3 rounded-2xl text-slate-300">
+                    Welcome! I'm your engineering lab assistant. Which language can I help you with today?
+                </div>
+            </div>
+            <div class="p-4 bg-slate-800/30 flex gap-2">
+                <input type="text" id="ai-input" placeholder="Ask a question..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-xs focus:ring-1 focus:ring-sky-500 outline-none">
+                <button onclick="sendAI()" class="bg-sky-600 hover:bg-sky-500 p-2 rounded-xl transition">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+            </div>
+        </div>
+        <button onclick="toggleAI()" class="w-16 h-16 bg-sky-600 hover:bg-sky-500 rounded-2xl flex items-center justify-center shadow-xl transition-all hover:scale-110 active:scale-95 group">
+            <svg class="w-8 h-8 text-white group-hover:rotate-12 transition
